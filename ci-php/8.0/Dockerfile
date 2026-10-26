@@ -59,17 +59,16 @@ RUN sudo tar xf /tmp/linuxx64_odbc_cli.tar.gz -C /opt/ibm
 RUN rm /tmp/linuxx64_odbc_cli.tar.gz
 
 # Install PDO drivers
-RUN sudo pecl channel-update pecl.php.net
-RUN sudo IBM_DB_HOME=/opt/ibm/clidriver pecl install ibm_db2
+RUN curl -sSfL --retry 5 -o /tmp/ibm_db2.tgz https://pecl.php.net/get/ibm_db2 && sudo IBM_DB_HOME=/opt/ibm/clidriver pecl install /tmp/ibm_db2.tgz && rm /tmp/ibm_db2.tgz
 RUN echo -e "; priority=20\nextension=ibm_db2.so" | sudo tee /etc/php/$PHP_MINOR/mods-available/ibm_db2.ini
 RUN sudo phpenmod ibm_db2
-RUN sudo pecl install oci8-3.0.1
+RUN curl -sSfL --retry 5 -o /tmp/oci8-3.0.1.tgz https://pecl.php.net/get/oci8-3.0.1 && sudo pecl install /tmp/oci8-3.0.1.tgz && rm /tmp/oci8-3.0.1.tgz
 RUN echo -e "; priority=20\nextension=oci8.so" | sudo tee /etc/php/$PHP_MINOR/mods-available/oci8.ini
 RUN sudo phpenmod oci8
-RUN sudo pecl install sqlsrv-5.11.1
+RUN curl -sSfL --retry 5 -o /tmp/sqlsrv-5.11.1.tgz https://pecl.php.net/get/sqlsrv-5.11.1 && sudo pecl install /tmp/sqlsrv-5.11.1.tgz && rm /tmp/sqlsrv-5.11.1.tgz
 RUN echo -e "; priority=20\nextension=sqlsrv" | sudo tee /etc/php/$PHP_MINOR/mods-available/sqlsrv.ini
 RUN sudo phpenmod sqlsrv
-RUN sudo pecl install pdo_sqlsrv-5.11.1
+RUN curl -sSfL --retry 5 -o /tmp/pdo_sqlsrv-5.11.1.tgz https://pecl.php.net/get/pdo_sqlsrv-5.11.1 && sudo pecl install /tmp/pdo_sqlsrv-5.11.1.tgz && rm /tmp/pdo_sqlsrv-5.11.1.tgz
 RUN echo -e "; priority=20\nextension=pdo_sqlsrv" | sudo tee /etc/php/$PHP_MINOR/mods-available/pdo_sqlsrv.ini
 RUN sudo phpenmod pdo_sqlsrv
 

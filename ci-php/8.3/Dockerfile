@@ -60,20 +60,19 @@ RUN sudo tar xf /tmp/linuxx64_odbc_cli.tar.gz -C /opt/ibm
 RUN rm /tmp/linuxx64_odbc_cli.tar.gz
 
 # Install PDO drivers
-RUN sudo pecl channel-update pecl.php.net
-RUN sudo IBM_DB_HOME=/opt/ibm/clidriver pecl install ibm_db2
+RUN curl -sSfL --retry 5 -o /tmp/ibm_db2.tgz https://pecl.php.net/get/ibm_db2 && sudo IBM_DB_HOME=/opt/ibm/clidriver pecl install /tmp/ibm_db2.tgz && rm /tmp/ibm_db2.tgz
 RUN echo -e "; priority=20\nextension=ibm_db2.so" | sudo tee /etc/php/$PHP_MINOR/mods-available/ibm_db2.ini
 RUN sudo phpenmod ibm_db2
-RUN sudo ORACLE_HOME=/usr/lib/oracle/23/client64 CPPFLAGS="-I/usr/include/oracle/23/client64" pecl install oci8
+RUN curl -sSfL --retry 5 -o /tmp/oci8.tgz https://pecl.php.net/get/oci8 && sudo ORACLE_HOME=/usr/lib/oracle/23/client64 CPPFLAGS="-I/usr/include/oracle/23/client64" pecl install /tmp/oci8.tgz && rm /tmp/oci8.tgz
 RUN echo -e "; priority=20\nextension=oci8.so" | sudo tee /etc/php/$PHP_MINOR/mods-available/oci8.ini
 RUN sudo phpenmod oci8
-RUN sudo ORACLE_HOME=/usr/lib/oracle/23/client64 CPPFLAGS="-I/usr/include/oracle/23/client64" pecl install pdo_oci
+RUN curl -sSfL --retry 5 -o /tmp/pdo_oci.tgz https://pecl.php.net/get/pdo_oci && sudo ORACLE_HOME=/usr/lib/oracle/23/client64 CPPFLAGS="-I/usr/include/oracle/23/client64" pecl install /tmp/pdo_oci.tgz && rm /tmp/pdo_oci.tgz
 RUN echo -e "; priority=20\nextension=pdo_oci.so" | sudo tee /etc/php/$PHP_MINOR/mods-available/pdo_oci.ini
 RUN sudo phpenmod pdo_oci
-RUN sudo pecl install sqlsrv
+RUN curl -sSfL --retry 5 -o /tmp/sqlsrv.tgz https://pecl.php.net/get/sqlsrv && sudo pecl install /tmp/sqlsrv.tgz && rm /tmp/sqlsrv.tgz
 RUN echo -e "; priority=20\nextension=sqlsrv" | sudo tee /etc/php/$PHP_MINOR/mods-available/sqlsrv.ini
 RUN sudo phpenmod sqlsrv
-RUN sudo pecl install pdo_sqlsrv
+RUN curl -sSfL --retry 5 -o /tmp/pdo_sqlsrv.tgz https://pecl.php.net/get/pdo_sqlsrv && sudo pecl install /tmp/pdo_sqlsrv.tgz && rm /tmp/pdo_sqlsrv.tgz
 RUN echo -e "; priority=20\nextension=pdo_sqlsrv" | sudo tee /etc/php/$PHP_MINOR/mods-available/pdo_sqlsrv.ini
 RUN sudo phpenmod pdo_sqlsrv
 
